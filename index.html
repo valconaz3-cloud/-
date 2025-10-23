@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUBUT NEYTWORK - سيرفر ماينكرافت</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        :root {
+            --primary: #2D3748;
+            --secondary: #4A5568;
+            --accent: #4299E1;
+            --accent-dark: #3182CE;
+            --success: #48BB78;
+            --warning: #ED8936;
+            --danger: #F56565;
+            --dark: #1A202C;
+            --light: #F7FAFC;
+            --gray: #E2E8F0;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, #2D3748 100%);
+            color: var(--light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            background: rgba(26, 32, 44, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            background: rgba(66, 153, 225, 0.1);
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+            background: rgba(66, 153, 225, 0.15);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* الهيرو */
+        .hero {
+            padding: 160px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(26, 32, 44, 0.9) 0%, rgba(45, 55, 72, 0.9) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent), #63B3ED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .server-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+
+        .server-ip {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 280px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .server-ip:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .server-ip h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .ip-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .ip-address {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .copy-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-dark);
+            transform: scale(1.05);
+        }
+
+        .player-count {
+            background: var(--success);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        /* الأقسام */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            color: var(--light);
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* المتجر */
+        .store {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .ranks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .rank-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .rank-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .rank-header {
+            padding: 30px 25px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .rank-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .rank-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .rank-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .rank-features {
+            padding: 25px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list i {
+            color: var(--success);
+            width: 20px;
+        }
+
+        .rank-actions {
+            padding: 20px 25px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* الفوتر */
+        footer {
+            background: var(--dark);
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* المودال */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--dark);
+            padding: 40px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--light);
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .payment-method {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method.active {
+            border-color: var(--accent);
+            background: rgba(66, 153, 225, 0.1);
+        }
+
+        /* التجاوب */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .server-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .ranks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-cube logo-icon"></i>
+                SUBUT NEYTWORK
+            </a>
+            
+            <div class="nav-links">
+                <a href="#" class="active">الرئيسية</a>
+                <a href="#store">المتجر</a>
+                <a href="#rules">القوانين</a>
+                <a href="https://discord.gg/QKTdtzY2" target="_blank">الدعم</a>
+            </div>
+            
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-outline">
+                    <i class="fas fa-user"></i> تسجيل الدخول
+                </a>
+                <a href="#store" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i> المتجر
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيرو -->
+    <section class="hero">
+        <div class="container">
+            <h1>SUBUT NEYTWORK</h1>
+            <p>أفضل سيرفر ماينكرافت عربي بي في بي مع أنظمة حماية متطورة وأداء استثنائي</p>
+            
+            <div class="server-info">
+                <div class="server-ip">
+                    <h3><i class="fas fa-desktop"></i> جافا إيديشن</h3>
+                    <div class="ip-box">
+                        <span class="ip-address">5.252.100.36</span>
+                        <button class="copy-btn" onclick="copyIP('5.252.100.36')">نسخ</button>
+                    </div>
+                    <div class="player-count">
+                        <i class="fas fa-users"></i> 128 لاعب متصل
+                    </div>
+                </div>
+                
+                <div class="server-ip">
+                    <h3><i class="fas fa-mobile-alt"></i> بدروك إيديشن</h3>
+                    <div class="ip-box">
+                        <span class="ip-address">5.252.100.36:20243</span>
+                        <button class="copy-btn" onclick="copyIP('5.252.100.36:20243')">نسخ</button>
+                    </div>
+                    <div class="player-count">
+                        <i class="fas fa-users"></i> 86 لاعب متصل
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <a href="#store" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem;">
+                    <i class="fas fa-crown"></i> استكشف الرتب
+                </a>
+                <a href="https://discord.gg/QKTdtzY2" target="_blank" class="btn btn-outline" style="padding: 15px 30px; font-size: 1.1rem;">
+                    <i class="fab fa-discord"></i> انضم للديسكورد
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- المتجر -->
+    <section id="store" class="section store">
+        <div class="container">
+            <h2 class="section-title">متجر <span>الرتب</span></h2>
+            
+            <div class="ranks-grid">
+                <!-- رتبة MVP -->
+                <div class="rank-card">
+                    <div class="rank-badge">الأكثر مبيعاً</div>
+                    <div class="rank-header">
+                        <div class="rank-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="rank-name">MVP</h3>
+                        <div class="rank-price">$2</div>
+                    </div>
+                    <div class="rank-features">
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> رتبة شكلها حلو</li>
+                            <li><i class="fas fa-check"></i> كيت جيدة</li>
+                            <li><i class="fas fa-check"></i> 3 فولت</li>
+                        </ul>
+                    </div>
+                    <div class="rank-actions">
+                        <button class="btn btn-primary" onclick="openPaymentModal('MVP', 2)" style="width: 100%;">
+                            <i class="fas fa-shopping-cart"></i> اشتري الآن
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- رتبة LEGENDARY -->
+                <div class="rank-card">
+                    <div class="rank-badge">الأفضل قيمة</div>
+                    <div class="rank-header">
+                        <div class="rank-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="rank-name">LEGENDARY</h3>
+                        <div class="rank-price">$5</div>
+                    </div>
+                    <div class="rank-features">
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> رتبة شكلها حلو</li>
+                            <li><i class="fas fa-check"></i> كيت جيدة جدا</li>
+                            <li><i class="fas fa-check"></i> 5 فولت</li>
+                            <li><i class="fas fa-check"></i> أمر /hide</li>
+                            <li><i class="fas fa-check"></i> أمر /hat</li>
+                            <li><i class="fas fa-check"></i> حقيبة /backpack</li>
+                        </ul>
+                    </div>
+                    <div class="rank-actions">
+                        <button class="btn btn-primary" onclick="openPaymentModal('LEGENDARY', 5)" style="width: 100%;">
+                            <i class="fas fa-shopping-cart"></i> اشتري الآن
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- رتبة IMMORTAL -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <div class="rank-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3 class="rank-name">IMMORTAL</h3>
+                        <div class="rank-price">$10</div>
+                    </div>
+                    <div class="rank-features">
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> أمر /hide</li>
+                            <li><i class="fas fa-check"></i> رتبة شكلها حلو</li>
+                            <li><i class="fas fa-check"></i> كيت ممتازة</li>
+                            <li><i class="fas fa-check"></i> حقيبة</li>
+                            <li><i class="fas fa-check"></i> 10 فولت</li>
+                            <li><i class="fas fa-check"></i> أمر /hat</li>
+                            <li><i class="fas fa-check"></i> أمر /bal</li>
+                        </ul>
+                    </div>
+                    <div class="rank-actions">
+                        <button class="btn btn-primary" onclick="openPaymentModal('IMMORTAL', 10)" style="width: 100%;">
+                            <i class="fas fa-shopping-cart"></i> اشتري الآن
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- رتبة SUBUT+ -->
+                <div class="rank-card">
+                    <div class="rank-badge">الأفضل مطلقاً</div>
+                    <div class="rank-header">
+                        <div class="rank-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="rank-name">SUBUT+</h3>
+                        <div class="rank-price">$15</div>
+                    </div>
+                    <div class="rank-features">
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> أمر /hide</li>
+                            <li><i class="fas fa-check"></i> حقيبة</li>
+                            <li><i class="fas fa-check"></i> كل كيتات سابقة</li>
+                            <li><i class="fas fa-check"></i> 15 فولت</li>
+                            <li><i class="fas fa-check"></i> أمر /bal</li>
+                            <li><i class="fas fa-check"></i> أمر /hat</li>
+                            <li><i class="fas fa-check"></i> رتبة شكلها فنان</li>
+                            <li><i class="fas fa-check"></i> خصائص إضافية حصرية</li>
+                        </ul>
+                    </div>
+                    <div class="rank-actions">
+                        <button class="btn btn-primary" onclick="openPaymentModal('SUBUT+', 15)" style="width: 100%;">
+                            <i class="fas fa-shopping-cart"></i> اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن السيرفر</h3>
+                    <p>SUBUT NEYTWORK هو سيرفر ماينكرافت عربي بي في بي يقدم تجربة لعب استثنائية مع أنظمة حماية متطورة وأداء عالي.</p>
+                    <div class="social-links">
+                        <a href="https://discord.gg/QKTdtzY2" target="_blank"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#store">المتجر</a></li>
+                        <li><a href="#rules">القوانين</a></li>
+                        <li><a href="https://discord.gg/QKTdtzY2" target="_blank">الدعم</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>معلومات السيرفر</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">جافا: 5.252.100.36</a></li>
+                        <li><a href="#">بدروك: 5.252.100.36:20243</a></li>
+                        <li><a href="#">الإصدار: 1.8 - 1.20</a></li>
+                        <li><a href="#">النوع: بي في بي</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 SUBUT NEYTWORK. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- مودال الدفع -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closePaymentModal()">&times;</button>
+            <h2 style="color: var(--accent); margin-bottom: 20px; text-align: center;">إتمام الشراء</h2>
+            
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم في ماينكرافت</label>
+                    <input type="text" id="username" placeholder="أدخل اسم المستخدم الخاص بك" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>الرتبة المختارة</label>
+                    <input type="text" id="selectedRank" readonly style="background: rgba(255,255,255,0.05);">
+                </div>
+                
+                <div class="form-group">
+                    <label>السعر</label>
+                    <input type="text" id="selectedPrice" readonly style="background: rgba(255,255,255,0.05);">
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-method active" onclick="selectPaymentMethod('paypal')">
+                        <i class="fab fa-paypal" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <div>PayPal</div>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('card')">
+                        <i class="fas fa-credit-card" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <div>البطاقة</div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; margin-top: 20px;">
+                    <i class="fas fa-lock"></i> اكمل عملية الدفع
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // نسخ عنوان السيرفر
+        function copyIP(ip) {
+            navigator.clipboard.writeText(ip).then(function() {
+                alert('تم نسخ العنوان: ' + ip);
+            });
+        }
+
+        // فتح وإغلاق مودال الدفع
+        function openPaymentModal(rank, price) {
+            document.getElementById('selectedRank').value = rank;
+            document.getElementById('selectedPrice').value = '$' + price;
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        // اختيار طريقة الدفع
+        function selectPaymentMethod(method) {
+            document.querySelectorAll('.payment-method').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        // معالجة نموذج الدفع
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const rank = document.getElementById('selectedRank').value;
+            
+            alert(`شكراً لك ${username}! تم استلام طلبك لشراء رتبة ${rank}. ستتم معالجة طلبك خلال دقائق.`);
+            closePaymentModal();
+        });
+
+        // إغلاق المودال عند النقر خارج المحتوى
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('paymentModal')) {
+                closePaymentModal();
+            }
+        });
+
+        // تحديث عدد اللاعبين عشوائياً (للتجربة)
+        function updatePlayerCount() {
+            const javaPlayers = Math.floor(Math.random() * 50) + 100;
+            const bedrockPlayers = Math.floor(Math.random() * 40) + 60;
+            
+            document.querySelectorAll('.player-count')[0].innerHTML = `<i class="fas fa-users"></i> ${javaPlayers} لاعب متصل`;
+            document.querySelectorAll('.player-count')[1].innerHTML = `<i class="fas fa-users"></i> ${bedrockPlayers} لاعب متصل`;
+        }
+
+        // تحديث عدد اللاعبين كل 30 ثانية
+        setInterval(updatePlayerCount, 30000);
+        updatePlayerCount(); // التشغيل الأولي
+    </script>
+</body>
+</html>
